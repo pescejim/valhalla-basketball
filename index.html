@@ -608,6 +608,29 @@
       .viewer .viewer-nav.prev { left: 12px; }
       .viewer .viewer-nav.next { right: 12px; }
 
+      /* ---------- QR share ---------- */
+      .qr-share {
+        margin-top: 34px;
+        background: var(--surface); border: 1px solid var(--line);
+        border-top: 4px solid var(--navy); border-radius: 10px;
+        box-shadow: var(--shadow); padding: 22px 20px 20px;
+        text-align: center;
+      }
+      .qr-share h3 {
+        font-family: "Oswald", sans-serif; font-weight: 600;
+        font-size: 1.25rem; text-transform: uppercase; letter-spacing: .06em;
+        margin: 0 0 6px; color: var(--navy-ink);
+      }
+      .qr-share p { margin: 0 auto 16px; font-size: .95rem; color: var(--muted); max-width: 26rem; line-height: 1.45; }
+      .qr-share p strong { color: var(--text); }
+      .qr-box {
+        display: inline-block; background: #fff; padding: 14px;
+        border: 1px solid var(--line); border-radius: 10px; line-height: 0;
+      }
+      .qr-box img, .qr-box canvas, .qr-box table { display: block; margin: 0 auto; }
+      .qr-fallback { margin: 12px auto 0; font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+      .qr-fallback a { color: var(--orange); font-weight: 600; }
+
       footer.note {
         margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
         font-size: .88rem; color: var(--muted);
@@ -731,6 +754,13 @@
         <p>Copyright JimmyTheFish Software for Tired Parents LLC</p>
         <p class="visitor-count" id="visitorCount" aria-live="polite">Visitors: <span id="visitorCountNum">—</span></p>
       </footer>
+
+      <section class="qr-share" aria-label="QR code for this schedule">
+        <h3>Share This Schedule</h3>
+        <p>Point your phone camera at the code to <strong>open this schedule</strong> — handy for sharing with other parents, family, and fans.</p>
+        <div class="qr-box" id="qrBox" role="img" aria-label="QR code that opens this basketball schedule page"></div>
+        <p class="qr-fallback" id="qrFallback"></p>
+      </section>
     </div>
 
     <div class="wrap calls-wrap" id="callsView" hidden>
@@ -1733,6 +1763,50 @@
           window.scrollTo(0, 0);
           openBtn.focus();
         });
+      })();
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+      /* ---------- QR code at the bottom: encodes this page's own address ---------- */
+      (function () {
+        var box = document.getElementById("qrBox");
+        var fallback = document.getElementById("qrFallback");
+        if (!box) return;
+        var url = "";
+        try { url = window.location.href.split("#")[0]; } catch (e) { url = ""; }
+        if (!url) {
+          if (fallback) fallback.textContent = "Open this page on your phone to see the QR code.";
+          return;
+        }
+        if (fallback) {
+          var link = document.createElement("a");
+          link.href = url;
+          link.textContent = url;
+          fallback.appendChild(document.createTextNode("Or open: "));
+          fallback.appendChild(link);
+        }
+        function renderFallbackText() {
+          box.innerHTML = "";
+          var span = document.createElement("span");
+          span.style.cssText = "display:block;line-height:1.4;font-size:.9rem;color:#2b181d;max-width:220px;padding:8px 4px;";
+          span.textContent = "QR code couldn't load — use the link below.";
+          box.appendChild(span);
+        }
+        try {
+          if (typeof QRCode === "undefined") { renderFallbackText(); return; }
+          box.innerHTML = "";
+          new QRCode(box, {
+            text: url,
+            width: 200,
+            height: 200,
+            colorDark: "#1a0a0e",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } catch (e) {
+          renderFallbackText();
+        }
       })();
     </script>
   </body>
