@@ -246,6 +246,45 @@
       }
       .roster-soon-text { margin: 0 auto; font-size: 1.02rem; line-height: 1.55; color: var(--text); max-width: 30rem; }
       .roster-soon-text strong { color: var(--navy-ink); }
+      .roster-table-wrap {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; box-shadow: var(--shadow); overflow: hidden;
+      }
+      .roster-table { width: 100%; border-collapse: collapse; }
+      .roster-table thead th {
+        background: var(--navy); color: #fff; text-align: left;
+        font-family: "Oswald", sans-serif; font-weight: 600;
+        letter-spacing: .04em; font-size: .95rem;
+        padding: 12px 16px;
+      }
+      .roster-table thead th:first-child { text-align: center; width: 4.5rem; }
+      .roster-table tbody td {
+        padding: 12px 16px; border-top: 1px solid var(--line);
+        vertical-align: middle; font-size: 1rem; line-height: 1.4; color: var(--text);
+      }
+      .roster-table tbody tr:first-child td { border-top: none; }
+      .roster-table tbody tr:nth-child(even) { background: var(--surface-2); }
+      .roster-table tbody td:first-child {
+        text-align: center; font-weight: 700; color: var(--navy-ink);
+        font-family: "Oswald", sans-serif; font-size: 1.15rem;
+      }
+      .roster-table tbody td:nth-child(2) { font-weight: 600; }
+      .roster-coach {
+        margin-top: 16px; background: var(--surface); border: 1px solid var(--line);
+        border-top: 4px solid var(--navy); border-radius: 10px;
+        box-shadow: var(--shadow); padding: 14px 18px;
+        display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+      }
+      .roster-coach-label {
+        font-family: "Oswald", sans-serif; font-weight: 600;
+        letter-spacing: .1em; text-transform: uppercase;
+        font-size: .8rem; color: var(--orange);
+      }
+      .roster-coach-name { font-weight: 700; font-size: 1.1rem; color: var(--navy-ink); }
+      @media (max-width: 520px) {
+        .roster-table thead th { padding: 10px 12px; }
+        .roster-table tbody td { padding: 11px 12px; }
+      }
 
       /* ---------- My Kids Stats view ---------- */
       .stats-wrap[hidden] { display: none; }
@@ -663,7 +702,7 @@
         <div class="masthead-inner">
           <div class="masthead-text">
             <h1>Valhalla Girls Varsity Basketball Schedule</h1>
-            <p class="sub">Coached by <strong>David Berry</strong>. Home games are at <strong>Kensico Gym</strong>.</p>
+            <p class="sub">Coached by <strong>Dave Berry</strong>. Home games are at <strong>Kensico Gym</strong>.</p>
             <div class="season-stats" aria-label="Season at a glance">
               <span><b>21</b> games</span>
               <span><b>7</b> home</span>
@@ -815,9 +854,29 @@
       <button type="button" class="back-link" id="rosterBackBtn">&larr; Back</button>
       <h2 class="roster-title">Player Roster</h2>
       <p class="roster-subtitle">Valhalla Girls Varsity Basketball — 2026–27 Season</p>
-      <div class="roster-soon">
-        <p class="roster-soon-badge">Coming Soon</p>
-        <p class="roster-soon-text">The <strong>2026–27 Player Roster</strong> is on its way. Player names, numbers, and positions will be posted here once the roster is finalized — check back soon.</p>
+      <div class="roster-table-wrap">
+        <table class="roster-table">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Name</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Gianna Dragone</td></tr>
+            <tr><td>2</td><td>Mia Martinez</td></tr>
+            <tr><td>3</td><td>Katherine Pesce</td></tr>
+            <tr><td>4</td><td>Kendra Paulercio</td></tr>
+            <tr><td>5</td><td>Grace Strnad</td></tr>
+            <tr><td>12</td><td>Shea Teter</td></tr>
+            <tr><td>13</td><td>Ella Johnson</td></tr>
+            <tr><td>15</td><td>Mikenzie Martinez</td></tr>
+            <tr><td>20</td><td>Dani Cromwell</td></tr>
+            <tr><td>23</td><td>Amelia Atanasio</td></tr>
+            <tr><td>32</td><td>Taylor Smith</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="roster-coach">
+        <span class="roster-coach-label">Head Coach</span>
+        <span class="roster-coach-name">Dave Berry</span>
       </div>
     </div>
 
@@ -923,7 +982,7 @@
         var title = "Valhalla Girls Basketball " + (g.away ? "@ " : "vs. ") + g.opp + (g.type === "Scrimmage" ? " (Scrimmage)" : "");
         var loc = g.loc === "TBD" ? "" : g.loc;
         var base = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title)
-                 + "&details=" + encodeURIComponent("Valhalla Girls game — Valhalla (G) Varsity Basketball, Coach David Berry. League game.")
+                 + "&details=" + encodeURIComponent("Valhalla Girls game — Valhalla (G) Varsity Basketball, Coach Dave Berry. League game.")
                  + (loc ? "&location=" + encodeURIComponent(loc) : "");
         var p = g.date.split("-");
         var ymd = p[0] + p[1] + p[2];
