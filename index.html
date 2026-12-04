@@ -755,15 +755,15 @@
           <div class="ticker-set">
             <span class="ticker-item"><strong>Record</strong>Valhalla 0&ndash;2 &mdash; 0 wins, 2 losses</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
             <span class="ticker-item"><strong>Final</strong>Tue, Dec 1 &mdash; Blind Brook 44, Valhalla 35 &mdash; Loss</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
-            <span class="ticker-item"><strong>Final</strong>Thu, Dec 3 &mdash; Valhalla at Sleepy Hollow &mdash; Loss</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
-            <span class="ticker-item"><strong>Next Game</strong>Sat, Dec 5 &mdash; Valhalla at Sleepy Hollow &mdash; Time TBD &mdash; HS Gym</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Final</strong>Thu, Dec 3 &mdash; Sleepy Hollow 50, Valhalla 28 &mdash; Loss</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Next Game</strong>Sat, Dec 5 &mdash; Valhalla at Horace Greeley &mdash; 12:00 PM &mdash; Sleepy Hollow HS</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
             <span class="ticker-item"><strong>Roster</strong>Full team roster now on the page &mdash; tap Player Roster to see all 11 Vikings and Coach Dave Berry</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
           </div>
           <div class="ticker-set" aria-hidden="true">
             <span class="ticker-item"><strong>Record</strong>Valhalla 0&ndash;2 &mdash; 0 wins, 2 losses</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
             <span class="ticker-item"><strong>Final</strong>Tue, Dec 1 &mdash; Blind Brook 44, Valhalla 35 &mdash; Loss</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
-            <span class="ticker-item"><strong>Final</strong>Thu, Dec 3 &mdash; Valhalla at Sleepy Hollow &mdash; Loss</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
-            <span class="ticker-item"><strong>Next Game</strong>Sat, Dec 5 &mdash; Valhalla at Sleepy Hollow &mdash; Time TBD &mdash; HS Gym</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Final</strong>Thu, Dec 3 &mdash; Sleepy Hollow 50, Valhalla 28 &mdash; Loss</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Next Game</strong>Sat, Dec 5 &mdash; Valhalla at Horace Greeley &mdash; 12:00 PM &mdash; Sleepy Hollow HS</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
             <span class="ticker-item"><strong>Roster</strong>Full team roster now on the page &mdash; tap Player Roster to see all 11 Vikings and Coach Dave Berry</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
           </div>
         </div>
@@ -976,7 +976,7 @@
         { date: "2026-11-23", dow: "Mon", type: "Scrimmage",      opp: "Nanuet",        away: true,  time: "5:00 PM",  time24: "17:00", loc: "Nanuet HS",               maps: "Nanuet High School, Nanuet, NY", closed: true },
         { date: "2026-12-01", dow: "Tue", type: "Regular Season", opp: "Blind Brook",   away: false, time: "5:00 PM",  time24: "17:00", loc: "Kensico Gym",             maps: "Valhalla High School, Valhalla, NY" },
         { date: "2026-12-03", dow: "Thu", type: "Regular Season", opp: "Sleepy Hollow", away: true,  time: "6:45 PM",  time24: "18:45", loc: "Sleepy Hollow HS",        maps: "Sleepy Hollow High School, Sleepy Hollow, NY" },
-        { date: "2026-12-05", dow: "Sat", type: "Regular Season", opp: "Sleepy Hollow", away: true,  time: "TBD",      time24: null,    loc: "HS Gym",                  maps: "Sleepy Hollow High School, Sleepy Hollow, NY" },
+        { date: "2026-12-05", dow: "Sat", type: "Regular Season", opp: "Horace Greeley", away: true,  time: "12:00 PM", time24: "12:00", loc: "Sleepy Hollow HS",        maps: "Sleepy Hollow High School, Sleepy Hollow, NY", note: "Godwin Tournament consolation game" },
         { date: "2026-12-08", dow: "Tue", type: "Regular Season", opp: "Woodlands HS",  away: false, time: "4:30 PM",  time24: "16:30", loc: "Kensico Gym",             maps: "Valhalla High School, Valhalla, NY" },
         { date: "2026-12-10", dow: "Thu", type: "Regular Season", opp: "Somers",        away: true,  time: "4:30 PM",  time24: "16:30", loc: "Somers HS",               maps: "Somers High School, Lincolndale, NY" },
         { date: "2026-12-12", dow: "Sat", type: "Regular Season", opp: "Croton-Harmon", away: true,  time: "3:00 PM",  time24: "15:00", loc: "Croton-Harmon HS",        maps: "Croton-Harmon High School, Croton-on-Hudson, NY" },
@@ -1123,6 +1123,7 @@
         html += "<span>Tip-off: <b>" + (g.time24 ? esc(g.time) : "TBD") + "</b>" + (g.asPrinted ? " (as printed)" : "") + "</span>";
         html += "<span>" + (g.loc === "TBD" ? "Location: <b>TBD</b>" : "<b>" + esc(g.loc) + "</b>") + "</span>";
         if (g.type === "Scrimmage") html += "<span><b>Scrimmage</b></span>";
+        if (g.note) html += "<span><b>" + esc(g.note) + "</b></span>";
         if (g.closed) html += '<span class="closed-note">Closed scrimmage — not open to spectators</span>';
         html += "</div>";
         html += '<div class="actions">';
@@ -1169,7 +1170,7 @@
                + "</p>";
           var timeHtml = gm.time24 ? esc(gm.time) : '<span class="tbd">Time TBD</span>';
           var locHtml = gm.loc === "TBD" ? '<span class="tbd">Location TBD</span>' : esc(gm.loc);
-          out += '<p class="meta">' + timeHtml + (gm.asPrinted ? " (as printed)" : "") + " · " + locHtml + (gm.type === "Scrimmage" ? " · Scrimmage" : "") + "</p>";
+          out += '<p class="meta">' + timeHtml + (gm.asPrinted ? " (as printed)" : "") + " · " + locHtml + (gm.type === "Scrimmage" ? " · Scrimmage" : "") + (gm.note ? " · " + esc(gm.note) : "") + "</p>";
           if (item.idx === nextIdx) out += '<span class="next-tag">Next game</span>';
           out += "</div>";
           out += '<div class="side">';
@@ -1980,7 +1981,8 @@
         if (typeof GAMES === "undefined" || typeof results === "undefined") return;
         // Confirmed final scores (lohud / The Journal News). Only listed where verified — no score is shown otherwise.
         var RECORDED_SCORES = {
-          "2026-12-01|Blind Brook": "Blind Brook 44, Valhalla 35"
+          "2026-12-01|Blind Brook": "Blind Brook 44, Valhalla 35",
+          "2026-12-03|Sleepy Hollow": "Sleepy Hollow 50, Valhalla 28"
         };
         function escHtml(s) {
           if (typeof esc === "function") return esc(s);
