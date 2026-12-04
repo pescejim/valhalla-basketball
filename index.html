@@ -64,6 +64,58 @@
       }
       .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 48px; }
 
+      /* ---------- News ticker (very top) ---------- */
+      .news-ticker {
+        display: flex; align-items: stretch;
+        background: linear-gradient(90deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+        color: #fff;
+        border-bottom: 3px solid var(--orange);
+        min-height: 42px;
+        overflow: hidden;
+      }
+      .news-ticker-label {
+        flex: 0 0 auto; display: flex; align-items: center;
+        padding: 8px 14px;
+        background: rgba(255, 255, 255, .13);
+        border-right: 1px solid rgba(255, 255, 255, .28);
+        font-family: "Oswald", sans-serif; font-weight: 700;
+        font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
+        white-space: nowrap; color: #fff;
+      }
+      .news-ticker-viewport {
+        flex: 1 1 auto; min-width: 0; overflow: hidden;
+        display: flex; align-items: center;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+      }
+      .news-ticker-track {
+        display: flex; align-items: center; width: max-content;
+        animation: ticker-scroll 42s linear infinite;
+        will-change: transform;
+      }
+      .news-ticker:hover .news-ticker-track,
+      .news-ticker:focus-within .news-ticker-track { animation-play-state: paused; }
+      .ticker-set { display: flex; align-items: center; white-space: nowrap; }
+      .ticker-item { font-size: .9rem; font-weight: 600; line-height: 1.25; padding: 8px 4px; }
+      .ticker-item strong {
+        font-family: "Oswald", sans-serif; font-weight: 700;
+        letter-spacing: .09em; text-transform: uppercase; font-size: .8rem;
+        color: #f2b7c2; margin-right: 7px;
+      }
+      .ticker-sep { color: #f2b7c2; opacity: .85; padding: 0 14px; font-size: .8rem; }
+      @keyframes ticker-scroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .news-ticker-track { animation: none; }
+        .news-ticker-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+      }
+      @media (max-width: 520px) {
+        .news-ticker-label { padding: 8px 10px; font-size: .72rem; letter-spacing: .09em; }
+        .ticker-item { font-size: .86rem; }
+      }
+
       /* ---------- Help flag (today) ---------- */
       .help-flag {
         margin: 0 -16px;
@@ -696,6 +748,27 @@
     </style>
   </head>
   <body>
+    <div class="news-ticker" role="region" aria-label="Valhalla team updates ticker">
+      <div class="news-ticker-label" aria-hidden="true">Vikings Wire</div>
+      <div class="news-ticker-viewport">
+        <div class="news-ticker-track" id="tickerTrack">
+          <div class="ticker-set">
+            <span class="ticker-item"><strong>Record</strong>Valhalla 0&ndash;2 &mdash; 0 wins, 2 losses</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Final</strong>Tue, Dec 1 &mdash; Blind Brook 44, Valhalla 35 &mdash; Loss</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Final</strong>Thu, Dec 3 &mdash; Valhalla at Sleepy Hollow &mdash; Loss</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Next Game</strong>Sat, Dec 5 &mdash; Valhalla at Sleepy Hollow &mdash; Time TBD &mdash; HS Gym</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Roster</strong>Full team roster now on the page &mdash; tap Player Roster to see all 11 Vikings and Coach Dave Berry</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+          </div>
+          <div class="ticker-set" aria-hidden="true">
+            <span class="ticker-item"><strong>Record</strong>Valhalla 0&ndash;2 &mdash; 0 wins, 2 losses</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Final</strong>Tue, Dec 1 &mdash; Blind Brook 44, Valhalla 35 &mdash; Loss</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Final</strong>Thu, Dec 3 &mdash; Valhalla at Sleepy Hollow &mdash; Loss</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Next Game</strong>Sat, Dec 5 &mdash; Valhalla at Sleepy Hollow &mdash; Time TBD &mdash; HS Gym</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+            <span class="ticker-item"><strong>Roster</strong>Full team roster now on the page &mdash; tap Player Roster to see all 11 Vikings and Coach Dave Berry</span><span class="ticker-sep" aria-hidden="true">&#9670;</span>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="wrap" id="mainView">
       <div class="help-flag" id="helpFlag" role="alert" hidden>Parent help needed today - scroll to bottom for details</div>
       <p class="unofficial-notice">This page is unofficial and unaffiliated with the Valhalla School District.</p>
@@ -1897,6 +1970,60 @@
         } catch (e) {
           renderFallbackText();
         }
+      })();
+    </script>
+    <script>
+      /* ---------- News ticker: built from the page's own schedule + results ---------- */
+      (function () {
+        var track = document.getElementById("tickerTrack");
+        if (!track) return;
+        if (typeof GAMES === "undefined" || typeof results === "undefined") return;
+        // Confirmed final scores (lohud / The Journal News). Only listed where verified — no score is shown otherwise.
+        var RECORDED_SCORES = {
+          "2026-12-01|Blind Brook": "Blind Brook 44, Valhalla 35"
+        };
+        function escHtml(s) {
+          if (typeof esc === "function") return esc(s);
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+        function shortDate(g) {
+          var p = g.date.split("-");
+          var mon = (typeof MONTHS_SHORT !== "undefined") ? MONTHS_SHORT[+p[1] - 1] : p[1];
+          return g.dow + ", " + mon + " " + (+p[2]);
+        }
+        var wins = 0, losses = 0;
+        GAMES.forEach(function (g) {
+          var r = results[gameId(g)];
+          if (r === "W") wins++;
+          else if (r === "L") losses++;
+        });
+        var items = [];
+        items.push({ label: "Record", text: "Valhalla " + wins + "\u2013" + losses + " \u2014 " + wins + (wins === 1 ? " win, " : " wins, ") + losses + (losses === 1 ? " loss" : " losses") });
+        GAMES.forEach(function (g) {
+          var id = gameId(g);
+          var r = results[id];
+          if (!r) return;
+          var score = RECORDED_SCORES[id];
+          var text = shortDate(g) + " \u2014 " + (score ? score + " \u2014 " : (g.away ? "Valhalla at " + g.opp + " \u2014 " : "Valhalla vs. " + g.opp + " \u2014 ")) + (r === "W" ? "Win" : "Loss");
+          items.push({ label: "Final", text: text });
+        });
+        if (typeof nextIdx !== "undefined" && nextIdx >= 0 && GAMES[nextIdx]) {
+          var ng = GAMES[nextIdx];
+          items.push({
+            label: "Next Game",
+            text: shortDate(ng) + " \u2014 " + (ng.away ? "Valhalla at " : "Valhalla vs. ") + ng.opp + " \u2014 " + (ng.time24 ? ng.time : "Time TBD") + " \u2014 " + ng.loc
+          });
+        }
+        items.push({ label: "Roster", text: "Full team roster now on the page \u2014 tap Player Roster to see all 11 Vikings and Coach Dave Berry" });
+        function buildSet(hidden) {
+          var html = '<div class="ticker-set"' + (hidden ? ' aria-hidden="true"' : "") + ">";
+          items.forEach(function (it) {
+            html += '<span class="ticker-item"><strong>' + escHtml(it.label) + "</strong>" + escHtml(it.text) + '</span><span class="ticker-sep" aria-hidden="true">\u25C6</span>';
+          });
+          html += "</div>";
+          return html;
+        }
+        track.innerHTML = buildSet(false) + buildSet(true);
       })();
     </script>
   </body>
