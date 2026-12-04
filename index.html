@@ -405,6 +405,11 @@
       .wl button[aria-pressed="true"][data-result="W"] { background: var(--navy); color: #fff; }
       .wl button[aria-pressed="true"][data-result="L"] { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--muted); }
       .wl button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+      .wl button:disabled { cursor: default; }
+      .final-tag {
+        font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+        color: var(--muted);
+      }
       .wl-row { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .wl-reset {
         min-height: 36px; padding: 6px 12px;
@@ -739,12 +744,12 @@
       <section class="record-bar" id="recordBar" aria-label="Season record">
         <div class="rec-main">
           <p class="rec-label">Record</p>
-          <p class="rec-score" id="recordScore">0–0</p>
+          <p class="rec-score" id="recordScore">0–2</p>
         </div>
         <div class="rec-detail">
           <span><b id="recordWins">0</b> wins</span>
-          <span><b id="recordLosses">0</b> losses</span>
-          <span id="recordPlayed">No results reported yet — tap W or L on a game below</span>
+          <span><b id="recordLosses">2</b> losses</span>
+          <span id="recordPlayed">2 games reported</span>
         </div>
       </section>
 
@@ -921,15 +926,34 @@
       var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
       var MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-      /* ---------- Reported results (saved on this device) ---------- */
+      /* ---------- Game results ---------- */
+      // Results recorded here in the page itself are final and locked: every
+      // viewer sees them, and tapping W or L can't change them. Results a
+      // viewer taps in for games with no recorded result are saved on their
+      // device only and never override a recorded result.
+      var RECORDED_RESULTS = {
+        "2026-12-01|Blind Brook": "L",
+        "2026-12-03|Sleepy Hollow": "L"
+      };
+      function isRecorded(id) { return Object.prototype.hasOwnProperty.call(RECORDED_RESULTS, id); }
       var RESULTS_KEY = "valhalla-girls-bball-results-v1";
       function gameId(g) { return g.date + "|" + g.opp; }
       function loadResults() {
+        var stored = {};
         try {
           var raw = localStorage.getItem(RESULTS_KEY);
           var parsed = raw ? JSON.parse(raw) : {};
-          return (parsed && typeof parsed === "object") ? parsed : {};
-        } catch (e) { return {}; }
+          stored = (parsed && typeof parsed === "object") ? parsed : {};
+        } catch (e) { stored = {}; }
+        var merged = {};
+        var k;
+        for (k in stored) {
+          if (!Object.prototype.hasOwnProperty.call(stored, k)) continue;
+          if (isRecorded(k)) continue; // recorded results are locked — local taps can't override them
+          if (stored[k] === "W" || stored[k] === "L") merged[k] = stored[k];
+        }
+        for (k in RECORDED_RESULTS) { if (Object.prototype.hasOwnProperty.call(RECORDED_RESULTS, k)) merged[k] = RECORDED_RESULTS[k]; }
+        return merged;
       }
       var results = loadResults();
       function saveResults() {
@@ -1078,12 +1102,15 @@
           out += '<div class="side">';
           out += '<span class="badge ' + (gm.away ? "away" : "home") + '">' + (gm.away ? "Away" : "Home") + "</span>";
           if (gm.closed) out += '<span class="badge closed">Closed scrimmage</span>';
+          var locked = isRecorded(gameId(gm));
           out += '<span class="wl-row">'
                + '<span class="wl" role="group" aria-label="Result vs. ' + esc(gm.opp) + '">'
-               + '<button type="button" data-result="W" aria-pressed="' + (res === "W" ? "true" : "false") + '" aria-label="Mark ' + esc(gm.opp) + ' game a win">W</button>'
-               + '<button type="button" data-result="L" aria-pressed="' + (res === "L" ? "true" : "false") + '" aria-label="Mark ' + esc(gm.opp) + ' game a loss">L</button>'
+               + '<button type="button" data-result="W" aria-pressed="' + (res === "W" ? "true" : "false") + '"' + (locked ? " disabled" : "") + ' aria-label="' + (locked ? esc(gm.opp) + " game result: " + (res === "W" ? "win" : "loss") + " (final)" : "Mark " + esc(gm.opp) + " game a win") + '">W</button>'
+               + '<button type="button" data-result="L" aria-pressed="' + (res === "L" ? "true" : "false") + '"' + (locked ? " disabled" : "") + ' aria-label="' + (locked ? esc(gm.opp) + " game result: " + (res === "W" ? "win" : "loss") + " (final)" : "Mark " + esc(gm.opp) + " game a loss") + '">L</button>'
                + "</span>"
-               + '<button type="button" class="wl-reset" data-reset aria-label="Reset result for ' + esc(gm.opp) + ' game"' + (res ? "" : " disabled") + ">Reset</button>"
+               + (locked
+                 ? '<span class="final-tag">Final</span>'
+                 : '<button type="button" class="wl-reset" data-reset aria-label="Reset result for ' + esc(gm.opp) + ' game"' + (res ? "" : " disabled") + ">Reset</button>")
                + "</span>";
           out += '<span class="links">';
           out += '<a class="row-link" target="_blank" rel="noopener" href="' + calUrl(gm) + '">+ Calendar</a>';
@@ -1116,10 +1143,12 @@
         }
       }
       // Tapping W or L reports that result; tapping the active one again clears it.
+      // Recorded results are locked — their buttons render disabled and taps are ignored.
       sched.querySelectorAll(".game .wl button").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var row = btn.closest(".game");
           var id = row.getAttribute("data-game");
+          if (isRecorded(id)) return;
           var val = btn.getAttribute("data-result");
           if (results[id] === val) { delete results[id]; } else { results[id] = val; }
           saveResults();
@@ -1132,6 +1161,7 @@
         btn.addEventListener("click", function () {
           var row = btn.closest(".game");
           var id = row.getAttribute("data-game");
+          if (isRecorded(id)) return;
           if (!results[id]) return;
           delete results[id];
           saveResults();
