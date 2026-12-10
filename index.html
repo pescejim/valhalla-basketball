@@ -142,15 +142,17 @@
       .ig-ticker-label:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
       .ig-ticker-label svg { flex: 0 0 auto; }
       .ig-ticker-label .ig-handle { color: #f2b7c2; letter-spacing: .06em; }
+      .ig-ticker-viewport::-webkit-scrollbar { display: none; }
       .ig-ticker-viewport {
-        flex: 1 1 auto; min-width: 0; overflow: hidden;
+        flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden;
+        scrollbar-width: none;
         display: flex; align-items: center;
         -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
         mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
       }
       .ig-ticker-track {
         display: flex; align-items: center; width: max-content;
-        animation: ticker-scroll 40s linear infinite;
+        animation: ticker-scroll 52s linear infinite;
         will-change: transform;
       }
       .ig-ticker:hover .ig-ticker-track,
@@ -558,6 +560,37 @@
       }
       .next-game .facts span b { font-weight: 700; }
       .next-game .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+      /* ---------- Next game countdown ---------- */
+      .next-game .countdown { margin: 0 0 16px; }
+      .next-game .cd-title {
+        font-family: "Oswald", sans-serif; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase;
+        font-size: .78rem; color: var(--orange); margin: 0 0 8px;
+      }
+      .next-game .cd-units { display: flex; gap: 10px; flex-wrap: wrap; }
+      .next-game .cd-unit {
+        flex: 1 1 64px; max-width: 110px; text-align: center;
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 10px; padding: 10px 4px 8px;
+      }
+      .next-game .cd-num {
+        display: block; font-family: "Oswald", sans-serif; font-weight: 700;
+        font-size: 1.9rem; line-height: 1; color: var(--navy-ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .next-game .cd-label {
+        display: block; font-size: .7rem; font-weight: 700;
+        letter-spacing: .12em; text-transform: uppercase;
+        color: var(--muted); margin-top: 5px;
+      }
+      .next-game .cd-note {
+        margin: 0; font-weight: 700; font-size: 1.05rem; color: var(--navy-ink);
+      }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+      }
       .btn {
         display: inline-flex; align-items: center; justify-content: center;
         min-height: 44px; padding: 10px 18px; border-radius: 8px;
@@ -959,23 +992,31 @@
       <div class="ig-ticker-viewport">
         <div class="ig-ticker-track">
           <div class="ig-ticker-set">
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer"><strong>Today</strong>Thu, Dec 10 &mdash; Valhalla at Somers &mdash; 4:30 PM at Somers HS</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer"><strong>Final</strong>Tue, Dec 8 &mdash; Valhalla 51, Woodlands 47 &mdash; first win of the season at Kensico Gym</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer"><strong>Next</strong>Sat, Dec 12 &mdash; Valhalla at Croton-Harmon &mdash; 3:00 PM at Croton-Harmon HS</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
             <a class="ig-item" href="https://www.instagram.com/p/DgbhmFlg591/" target="_blank" rel="noopener noreferrer"><strong>Final</strong>Tue, Dec 1 &mdash; Blind Brook 44, Valhalla 35 &mdash; opening-night finals posted by @sectiononelive</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
-            <a class="ig-item" href="https://www.instagram.com/p/DgIcvbtSTAy/" target="_blank" rel="noopener noreferrer"><strong>Tonight</strong>Woodlands &mdash; #6 in @sectiononelive&rsquo;s Class B Girls Top 10 &mdash; visits Valhalla tonight, Tue, Dec 8, 4:30 PM at Kensico Gym</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
             <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer"><strong>Follow</strong>@sectiononelive covers the Valhalla girls varsity team &mdash; scores &amp; highlights on Instagram all season</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
           </div>
           <div class="ig-ticker-set ig-dup" aria-hidden="true">
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Today</strong>Thu, Dec 10 &mdash; Valhalla at Somers &mdash; 4:30 PM at Somers HS</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Final</strong>Tue, Dec 8 &mdash; Valhalla 51, Woodlands 47 &mdash; first win of the season at Kensico Gym</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Next</strong>Sat, Dec 12 &mdash; Valhalla at Croton-Harmon &mdash; 3:00 PM at Croton-Harmon HS</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
             <a class="ig-item" href="https://www.instagram.com/p/DgbhmFlg591/" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Final</strong>Tue, Dec 1 &mdash; Blind Brook 44, Valhalla 35 &mdash; opening-night finals posted by @sectiononelive</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
-            <a class="ig-item" href="https://www.instagram.com/p/DgIcvbtSTAy/" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Tonight</strong>Woodlands &mdash; #6 in @sectiononelive&rsquo;s Class B Girls Top 10 &mdash; visits Valhalla tonight, Tue, Dec 8, 4:30 PM at Kensico Gym</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
             <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Follow</strong>@sectiononelive covers the Valhalla girls varsity team &mdash; scores &amp; highlights on Instagram all season</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
           </div>
           <div class="ig-ticker-set ig-dup" aria-hidden="true">
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Today</strong>Thu, Dec 10 &mdash; Valhalla at Somers &mdash; 4:30 PM at Somers HS</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Final</strong>Tue, Dec 8 &mdash; Valhalla 51, Woodlands 47 &mdash; first win of the season at Kensico Gym</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Next</strong>Sat, Dec 12 &mdash; Valhalla at Croton-Harmon &mdash; 3:00 PM at Croton-Harmon HS</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
             <a class="ig-item" href="https://www.instagram.com/p/DgbhmFlg591/" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Final</strong>Tue, Dec 1 &mdash; Blind Brook 44, Valhalla 35 &mdash; opening-night finals posted by @sectiononelive</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
-            <a class="ig-item" href="https://www.instagram.com/p/DgIcvbtSTAy/" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Tonight</strong>Woodlands &mdash; #6 in @sectiononelive&rsquo;s Class B Girls Top 10 &mdash; visits Valhalla tonight, Tue, Dec 8, 4:30 PM at Kensico Gym</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
             <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Follow</strong>@sectiononelive covers the Valhalla girls varsity team &mdash; scores &amp; highlights on Instagram all season</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
           </div>
           <div class="ig-ticker-set ig-dup" aria-hidden="true">
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Today</strong>Thu, Dec 10 &mdash; Valhalla at Somers &mdash; 4:30 PM at Somers HS</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Final</strong>Tue, Dec 8 &mdash; Valhalla 51, Woodlands 47 &mdash; first win of the season at Kensico Gym</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
+            <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Next</strong>Sat, Dec 12 &mdash; Valhalla at Croton-Harmon &mdash; 3:00 PM at Croton-Harmon HS</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
             <a class="ig-item" href="https://www.instagram.com/p/DgbhmFlg591/" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Final</strong>Tue, Dec 1 &mdash; Blind Brook 44, Valhalla 35 &mdash; opening-night finals posted by @sectiononelive</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
-            <a class="ig-item" href="https://www.instagram.com/p/DgIcvbtSTAy/" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Tonight</strong>Woodlands &mdash; #6 in @sectiononelive&rsquo;s Class B Girls Top 10 &mdash; visits Valhalla tonight, Tue, Dec 8, 4:30 PM at Kensico Gym</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
             <a class="ig-item" href="https://www.instagram.com/sectiononelive" target="_blank" rel="noopener noreferrer" tabindex="-1"><strong>Follow</strong>@sectiononelive covers the Valhalla girls varsity team &mdash; scores &amp; highlights on Instagram all season</a><span class="ig-sep" aria-hidden="true">&#9670;</span>
           </div>
         </div>
@@ -1148,11 +1189,55 @@
         if (g.note) html += "<span><b>" + esc(g.note) + "</b></span>";
         if (g.closed) html += '<span class="closed-note">Closed scrimmage — not open to spectators</span>';
         html += "</div>";
+        html += '<div class="countdown" id="countdown">';
+        html += '<p class="cd-title">Countdown to Tip-Off</p>';
+        if (g.time24) {
+          html += '<div class="cd-units" aria-hidden="true">'
+            + '<span class="cd-unit"><span class="cd-num" id="cdDays">&ndash;</span><span class="cd-label">Days</span></span>'
+            + '<span class="cd-unit"><span class="cd-num" id="cdHours">&ndash;</span><span class="cd-label">Hours</span></span>'
+            + '<span class="cd-unit"><span class="cd-num" id="cdMins">&ndash;</span><span class="cd-label">Minutes</span></span>'
+            + '<span class="cd-unit"><span class="cd-num" id="cdSecs">&ndash;</span><span class="cd-label">Seconds</span></span>'
+            + "</div>";
+          html += '<span class="sr-only">Tip-off is ' + esc(longDate(g)) + " at " + esc(g.time) + ".</span>";
+        } else {
+          html += '<p class="cd-note">Tip-off time is still TBD &mdash; the countdown starts once it&rsquo;s set.</p>';
+        }
+        html += "</div>";
         html += '<div class="actions">';
         html += '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + calUrl(g) + '">Add to Calendar</a>';
         if (mapsUrl(g)) html += '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + mapsUrl(g) + '">Directions</a>';
         html += "</div>";
         hero.innerHTML = html;
+
+        /* ---------- Live countdown to tip-off ---------- */
+        var cdEl = document.getElementById("countdown");
+        if (cdEl && g.time24) {
+          var cdTarget = gameStart(g).getTime();
+          var cdNums = {
+            d: document.getElementById("cdDays"),
+            h: document.getElementById("cdHours"),
+            m: document.getElementById("cdMins"),
+            s: document.getElementById("cdSecs")
+          };
+          var cdPad = function (n) { return (n < 10 ? "0" : "") + n; };
+          var cdTimer = null;
+          var cdTick = function () {
+            var rem = cdTarget - Date.now();
+            if (rem <= 0) {
+              cdEl.innerHTML = '<p class="cd-title">Countdown to Tip-Off</p>'
+                + '<p class="cd-note">It&rsquo;s game time &mdash; go Vikings!</p>';
+              if (cdTimer) clearInterval(cdTimer);
+              return;
+            }
+            var totalSec = Math.floor(rem / 1000);
+            cdNums.d.textContent = Math.floor(totalSec / 86400);
+            cdNums.h.textContent = cdPad(Math.floor(totalSec % 86400 / 3600));
+            cdNums.m.textContent = cdPad(Math.floor(totalSec % 3600 / 60));
+            cdNums.s.textContent = cdPad(totalSec % 60);
+          };
+          cdTick();
+          if (cdTarget - Date.now() > 0) cdTimer = setInterval(cdTick, 1000);
+        }
       } else {
         hero.innerHTML = '<p class="label">Season Complete</p>'
           + "<h2>That's a Wrap</h2>"
